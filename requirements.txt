@@ -1,0 +1,9 @@
+streamlit
+pandas
+plotly
+openpyxl
+watchdog
+numpy
+scipy
+python-dateutil
+requests
