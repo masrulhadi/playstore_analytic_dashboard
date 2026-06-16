@@ -116,3 +116,13 @@ def process_data(df: pd.DataFrame) -> pd.DataFrame:
     df.reset_index(drop=True, inplace=True)
     
     return df
+
+def load_app_dataset() -> pd.DataFrame:
+    filepath = ambil_dataset()
+    if filepath is None:
+        raise FileNotFoundError("Dataset tidak ditemukan!")
+    
+    df = pd.read_csv(filepath, low_memory=False)
+    
+    df_processed = process_data(df)
+    return df_processed
