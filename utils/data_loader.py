@@ -4,7 +4,16 @@ import os
 from datetime import datetime
 
 def ambil_dataset():
-    dataset_path = "D:\\Users\\youserroot\\Dev\\playstore_analytic_dashboard\\data\\apps_metadata.csv"
+    # 1. Dapatkan folder tempat script ini berada (yaitu folder 'utils')
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    
+    # 2. Naik satu level ke atas untuk mendapatkan folder utama ('playstore_analytic_dashboard')
+    base_dir = os.path.dirname(current_dir)
+    
+    # 3. Gabungkan dengan folder 'data' dan nama filenya
+    data_path = os.path.join(base_dir, "data", "apps_metadata.csv")
+    
+    return data_path
         
 def ubah_satuan(val):
     if pd.isna(val) or val is None:
