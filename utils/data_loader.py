@@ -44,3 +44,20 @@ def ubah_rating(rating):
         return "Average"
     else:
         return "Below Average"
+    
+def ubah_kategori_installs(installs):
+    if pd.isna(installs) or installs is None:
+        return "N/A"
+    
+    installs = float(installs)
+    
+    if installs >= 500_000_000:
+        return "Mega"             # 500 Juta s.d. 5 Miliar+
+    elif installs >= 100_000_000:
+        return "Very Large"       # 100 Juta s.d. 499,9 Juta
+    elif installs >= 10_000_000:
+        return "Large"            # 10 Juta s.d. 99,9 Juta
+    elif installs >= 1_000_000:
+        return "Medium"           # 1 Juta s.d. 9,9 Juta
+    else:
+        return "Small"            # Di bawah 1 Juta
