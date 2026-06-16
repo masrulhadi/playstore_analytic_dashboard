@@ -29,3 +29,18 @@ def ubah_satuan(val):
         return f"{val / 1_000:.1f}K"
     else:
         return str(int(val))
+    
+def ubah_rating(rating):
+    if pd.isna(rating) or rating is None:
+        return "N/A"
+    
+    if rating >= 4.5:
+        return "Excellent"
+    elif rating >= 4.0:
+        return "Very Good"
+    elif rating >= 3.0:
+        return "Good"
+    elif rating >= 2.0:
+        return "Average"
+    else:
+        return "Below Average"
