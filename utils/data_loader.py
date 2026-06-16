@@ -72,3 +72,47 @@ def ubah_kategori_size(size_mb):
         return "Medium"
     else:
         return "Small"
+    
+def process_data(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+    
+    rename_mapping = {
+        'average_rating': 'rating',
+        'has_in_app_purchases': 'in_app_purchases',
+        'app_popularity_score': 'popularity_score'
+    }
+    df.rename(columns={k: v for k, v in rename_mapping.items() if k in df.columns}, inplace=True)
+    
+    df['app_id'] = df['app_id'].astype(str)
+    df['app_name'] = df['app_name'].fillna('Unknown App').astype(str)
+    df['developer_name'] = df['developer_name'].fillna('Unknown Developer').astype(str)
+    df['category'] = df['category'].fillna('Unknown Category').astype(str)
+    df['installs'] = pd.to_numeric(df['installs'], errors='coerce').fillna(0).astype(int)
+    df['app_size_mb'] = pd.to_numeric(df['app_size_mb'], errors='coerce').fillna(0.0).astype(float)
+    df['rating'] = pd.to_numeric(df['rating'], errors='coerce').fillna(0.0).astype(float)
+    df['min_android_version'] = pd.to_numeric(df['min_android_version'], errors='coerce').fillna(4.0).astype(float)
+    df['in_app_purchases'] = df['in_app_purchases'].astype(bool)
+    df['editor_choice'] = df['editor_choice'].astype(bool)
+    df['popularity_score'] = pd.to_numeric(df['popularity_score'], errors='coerce').fillna(0.0).astype(float)
+    df['release_date'] = pd.to_datetime(df['release_date'], errors='coerce')
+    df['release_date'] = df['release_date'].fillna(pd.Timestamp('2020-01-01'))
+    df['installs_formatted'] = df['installs'].apply(ubah_satuan)
+    df['installs_bucket'] = df['installs'].apply(ubah_kategori_installs)
+    df['app_size_category'] = df['app_size_mb'].apply(ubah_kategori_size)
+    df['rating_bucket'] = df['rating'].apply(ubah_rating)
+    df['review_sentiment'] = df['rating_bucket']
+    
+    reference_date = pd.Timestamp('2026-06-16')
+    df['days_since_release'] = (reference_date - df['release_date']).dt.days
+    df['days_since_release'] = df['days_since_release'].clip(lower=0)
+    
+    dev_counts = df['developer_name'].value_counts().to_dict()
+    df['developer_app_count'] = df['developer_name'].map(dev_counts)
+    
+    df.sort_values(by=['installs', 'rating', 'popularity_score'], ascending=[False, False, False], inplace=True)
+    df['overall_rank'] = np.arange(1, len(df) + 1)
+    df['category_rank'] = df.groupby('category')['overall_rank'].rank(method='first', ascending=True).astype(int)
+    df.sort_values(by='overall_rank', ascending=True, inplace=True)
+    df.reset_index(drop=True, inplace=True)
+    
+    return df
