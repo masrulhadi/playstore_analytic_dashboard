@@ -1,2 +1,15 @@
+# Python cache files
 __pycache__/
 *.py[cod]
+*$py.class
+*.so
+
+# Virtual environment
+.venv/
+env/
+venv/
+.gitignore
+
+# OS files
+.DS_Store
+Thumbs.db
