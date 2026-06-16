@@ -3,7 +3,7 @@ import numpy as np
 import os
 from datetime import datetime
 
-def ambil_data():
+def ambil_dataset():
     # 1. Cari tahu di folder mana file script Python ini sedang dijalankan
     base_dir = os.path.dirname(os.path.abspath(__file__))
     
@@ -15,3 +15,17 @@ def ambil_data():
         return data_path
         
     return None
+
+def ubah_satuan(val):
+    if pd.isna(val) or val is None:
+        return "0"
+    
+    val = float(val)
+    if val >= 1_000_000_000:
+        return f"{val / 1_000_000_000:.1f}B"
+    elif val >= 1_000_000:
+        return f"{val / 1_000_000:.1f}M"
+    elif val >= 1_000:
+        return f"{val / 1_000:.1f}K"
+    else:
+        return str(int(val))
