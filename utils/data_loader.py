@@ -61,3 +61,14 @@ def ubah_kategori_installs(installs):
         return "Medium"           # 1 Juta s.d. 9,9 Juta
     else:
         return "Small"            # Di bawah 1 Juta
+    
+def ubah_kategori_size(size_mb):
+    if pd.isna(size_mb) or size_mb is None:
+        return "N/A"
+    
+    if size_mb >= 200.0:
+        return "Large"
+    elif size_mb >= 50.0:
+        return "Medium"
+    else:
+        return "Small"
